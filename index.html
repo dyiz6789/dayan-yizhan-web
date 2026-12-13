@@ -1079,9 +1079,44 @@ function localizeLanguageOptions(lang){
  });
 }
 
+function updateSeoLanguage(lang){
+ const seo={
+  "zh-CN":{
+   title:"大衍 · 易占｜在线大衍筮法与周易解卦工具",
+   description:"在线体验传统大衍筮法，亲自完成十八变起卦，查看本卦、之卦与动爻，并结合《周易》经典文辞进行解读。支持简体中文、繁体中文、English 和日本語。",
+   locale:"zh_CN"
+  },
+  "zh-TW":{
+   title:"大衍 · 易占｜線上大衍筮法與周易解卦工具",
+   description:"線上體驗傳統大衍筮法，親自完成十八變起卦，查看本卦、之卦與動爻，並結合《周易》經典文辭進行解讀。支援繁體中文、簡體中文、English 和日本語。",
+   locale:"zh_TW"
+  },
+  "en":{
+   title:"Dayan I Ching｜Traditional Yarrow-Stalk Divination & Hexagram Interpretation",
+   description:"Explore the traditional Dayan yarrow-stalk method, complete the 18-change process, and interpret primary and relating hexagrams with changing lines and classical I Ching texts.",
+   locale:"en_US"
+  },
+  "ja":{
+   title:"大衍・易占｜伝統的な大衍筮法と易経の卦解釈",
+   description:"伝統的な大衍筮法をオンラインで体験。十八変の手順で卦を立て、本卦・之卦・変爻を確認し、『周易』の古典本文に基づいて解釈できます。",
+   locale:"ja_JP"
+  }
+ };
+ const data=seo[lang]||seo["zh-CN"];
+ document.title=data.title;
+ const setMeta=(selector,value)=>{
+  const el=document.querySelector(selector);
+  if(el)el.setAttribute("content",value);
+ };
+ setMeta('meta[name="description"]',data.description);
+ setMeta('meta[property="og:title"]',data.title);
+ setMeta('meta[property="og:description"]',data.description);
+ setMeta('meta[property="og:locale"]',data.locale);
+}
 function applySiteLanguage(){
  const lang=document.getElementById('languageChoice')?.value||localStorage.getItem('dayan_language')||'zh-CN';
  document.documentElement.lang=lang;
+ updateSeoLanguage(lang);
  if(document.getElementById('languageChoice')) document.getElementById('languageChoice').value=lang;
  const dict=SITE_I18N[lang]||{};
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
