@@ -1,6 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dyiz6789.github.io/dy/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyiz6789.github.io/dy/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://dyiz6789.github.io/dy/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyiz6789.github.io/dy/en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dyiz6789.github.io/dy/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyiz6789.github.io/dy/" />
+  </url>
+  <url>
+    <loc>https://dyiz6789.github.io/dy/zh-tw/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyiz6789.github.io/dy/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://dyiz6789.github.io/dy/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyiz6789.github.io/dy/en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dyiz6789.github.io/dy/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyiz6789.github.io/dy/" />
+  </url>
+  <url>
+    <loc>https://dyiz6789.github.io/dy/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyiz6789.github.io/dy/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://dyiz6789.github.io/dy/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyiz6789.github.io/dy/en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dyiz6789.github.io/dy/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyiz6789.github.io/dy/" />
+  </url>
+  <url>
+    <loc>https://dyiz6789.github.io/dy/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://dyiz6789.github.io/dy/" />
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://dyiz6789.github.io/dy/zh-tw/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://dyiz6789.github.io/dy/en/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://dyiz6789.github.io/dy/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dyiz6789.github.io/dy/" />
   </url>
 </urlset>
