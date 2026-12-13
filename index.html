@@ -167,7 +167,7 @@
 <section id="about" class="page info-pages"><div class="wrap"><h1 id="aboutTitle">关于我们</h1><article class="legal-card" id="aboutBody"></article></div></section>
 <section id="privacy" class="page info-pages"><div class="wrap"><h1 id="privacyTitle">隐私政策</h1><article class="legal-card" id="privacyBody"></article></div></section>
 <section id="contact" class="page info-pages"><div class="wrap"><h1 id="contactTitle">联系我们</h1><article class="legal-card" id="contactBody"></article></div></section>
-<footer class="footer"><div class="wrap"><span id="footerBrand">大衍 · 易占　 DAYAN · I CHING</span><a href="#" data-policy-link="about" onclick="showPage('about');return false">关于我们</a><a href="#" data-policy-link="privacy" onclick="showPage('privacy');return false">隐私政策</a><a href="#" data-policy-link="contact" onclick="showPage('contact');return false">联系我们</a><a href="https://github.com/alenwu5115-afk/dayan-yizhan-web/issues" data-policy-link="feedback" target="_blank" rel="noopener">意见反馈</a><a href="#" id="cookieReopen" data-policy-link="cookie" onclick="event.preventDefault();document.getElementById('dayanCookieBanner').classList.add('show')">Cookie 设置</a></div></footer>
+<footer class="footer"><div class="wrap"><span id="footerBrand">大衍 · 易占　 DAYAN · I CHING</span><a href="#" data-policy-link="about" onclick="showPage('about');return false">关于我们</a><a href="#" data-policy-link="privacy" onclick="showPage('privacy');return false">隐私政策</a><a href="#" data-policy-link="contact" onclick="showPage('contact');return false">联系我们</a><a href="https://github.com/dyiz6789/dayan-yizhan-web/issues" data-policy-link="feedback" target="_blank" rel="noopener">意见反馈</a><a href="#" id="cookieReopen" data-policy-link="cookie" onclick="event.preventDefault();document.getElementById('dayanCookieBanner').classList.add('show')">Cookie 设置</a></div></footer>
 <div class="toast" id="toast"></div><div class="cookie-banner" id="dayanCookieBanner" role="dialog" aria-live="polite"><button type="button" class="cookie-dismiss" id="cookieDismiss" aria-label="关闭 Cookie 提示" title="暂时关闭">×</button><strong id="cookieTitle">Cookie 与隐私偏好</strong><p id="cookieDesc">本网站使用浏览器本地存储保存语言设置与占筮记录。当前不加载广告或第三方广告追踪。</p><button id="cookieNecessary">仅必要</button><button id="cookieCustomize">自定义</button><button class="primary" id="cookieAccept">全部接受</button><div id="cookieExtra" hidden><p><label><input type="checkbox" id="cookieAnalytics"> 统计分析（当前未启用）</label></p><p><label><input type="checkbox" id="cookieAds"> 个性化广告（当前未启用）</label></p><button class="primary" id="cookieSave">保存选择</button></div></div>
 
 <script>
@@ -177,8 +177,8 @@ let DATA_LIBRARY_READY = false;
 let DATA_LIBRARY_ERROR = "";
 let I18N_BY_ID = {};
 const DATA_BASES = [
- "https://raw.githubusercontent.com/alenwu5115-afk/dayan-yizhan-data/main/data/",
- "https://cdn.jsdelivr.net/gh/alenwu5115-afk/dayan-yizhan-data@main/data/"
+ "https://raw.githubusercontent.com/dyiz6789/dayan-yizhan-data/main/data/",
+ "https://cdn.jsdelivr.net/gh/dyiz6789/dayan-yizhan-data@main/data/"
 ];
 const DATA_FILES = {
   hexagrams: "02_01_六十四卦.json", classics: "03_02_经文传文.json",
