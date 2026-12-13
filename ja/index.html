@@ -1166,7 +1166,7 @@ initDirectHexSelectors();
 initQuestionClassifiers();
 loadDataLibrary();
 const DAYAN_LANGUAGE_PATHS={"zh-CN":"/dy/","zh-TW":"/dy/zh-tw/","en":"/dy/en/","ja":"/dy/ja/"};
-const DAYAN_CURRENT_PATH=location.pathname.replace(/\\/+$/,"")+"/";
+const DAYAN_CURRENT_PATH=location.pathname.replace(/\/+$/,"")+"/";
 const DAYAN_PATH_LANGUAGE=Object.keys(DAYAN_LANGUAGE_PATHS).find(k=>DAYAN_LANGUAGE_PATHS[k]===DAYAN_CURRENT_PATH)||"zh-CN";
 document.documentElement.lang=DAYAN_PATH_LANGUAGE;
 document.getElementById("languageChoice").value=DAYAN_PATH_LANGUAGE;
@@ -1174,7 +1174,7 @@ document.getElementById("languageChoice").addEventListener("change", ()=>{
  const nextLang=document.getElementById("languageChoice").value;
  localStorage.setItem("dayan_language",nextLang);
  const nextPath=DAYAN_LANGUAGE_PATHS[nextLang]||DAYAN_LANGUAGE_PATHS["zh-CN"];
- if(location.pathname.replace(/\\/+$/,"")+"/"!==nextPath){location.href=nextPath;return;}
+ if(location.pathname.replace(/\/+$/,"")+"/"!==nextPath){location.href=nextPath;return;}
  applySiteLanguage();
  if(state && document.getElementById("divination")?.classList.contains("active")) renderStage();
  if(lastResult)refreshResultLanguage();
