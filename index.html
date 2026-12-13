@@ -1053,6 +1053,23 @@ function localizeQuestionPanel(lang){
  if(hint)hint.textContent=copy.hint;
 }
 
+function localizeLanguageOptions(lang){
+ const select=document.getElementById('languageChoice');
+ if(!select)return;
+ const labels={
+  'zh-CN':['简体中文','繁体中文','英文','日文'],
+  'zh-TW':['簡體中文','繁體中文','英文','日文'],
+  'en':['Simplified Chinese','Traditional Chinese','English','Japanese'],
+  'ja':['中国語（簡体字）','中国語（繁体字）','英語','日本語']
+ };
+ const values=['zh-CN','zh-TW','en','ja'];
+ const names=labels[lang]||labels['zh-CN'];
+ values.forEach((value,index)=>{
+  const option=select.querySelector('option[value="'+value+'"]');
+  if(option && option.textContent!==names[index])option.textContent=names[index];
+ });
+}
+
 function applySiteLanguage(){
  const lang=document.getElementById('languageChoice')?.value||localStorage.getItem('dayan_language')||'zh-CN';
  document.documentElement.lang=lang;
@@ -1076,6 +1093,7 @@ function applySiteLanguage(){
    if(el.getAttribute(attr)!==value) el.setAttribute(attr,value);
   }
  });
+ localizeLanguageOptions(lang);
  localizeQuestionPanel(lang);
  localizeBrandAndFooter(lang);
   // Do not call renderStage here: MutationObserver watches its DOM updates.
