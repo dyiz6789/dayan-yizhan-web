@@ -8,6 +8,11 @@
 <meta name="description" content="在线体验传统大衍筮法，亲自完成十八变起卦，查看本卦、之卦与动爻，并结合《周易》经典文辞进行解读。支持简体中文、繁体中文、English 和日本語。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://dyiz6789.github.io/dy/">
+<link rel="alternate" hreflang="zh-CN" href="https://dyiz6789.github.io/dy/">
+<link rel="alternate" hreflang="zh-TW" href="https://dyiz6789.github.io/dy/zh-tw/">
+<link rel="alternate" hreflang="en" href="https://dyiz6789.github.io/dy/en/">
+<link rel="alternate" hreflang="ja" href="https://dyiz6789.github.io/dy/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dyiz6789.github.io/dy/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="大衍 · 易占">
 <meta property="og:title" content="大衍 · 易占｜在线大衍筮法与周易解卦工具">
@@ -1160,7 +1165,20 @@ siteLanguageObserver.observe(document.body,{childList:true,subtree:true,characte
 initDirectHexSelectors();
 initQuestionClassifiers();
 loadDataLibrary();
-document.getElementById("languageChoice").addEventListener("change", ()=>{ localStorage.setItem("dayan_language",document.getElementById("languageChoice").value); applySiteLanguage(); if(state && document.getElementById("divination")?.classList.contains("active")) renderStage(); if(lastResult)refreshResultLanguage(); });
+const DAYAN_LANGUAGE_PATHS={"zh-CN":"/dy/","zh-TW":"/dy/zh-tw/","en":"/dy/en/","ja":"/dy/ja/"};
+const DAYAN_CURRENT_PATH=location.pathname.replace(/\\/+$/,"")+"/";
+const DAYAN_PATH_LANGUAGE=Object.keys(DAYAN_LANGUAGE_PATHS).find(k=>DAYAN_LANGUAGE_PATHS[k]===DAYAN_CURRENT_PATH)||"zh-CN";
+document.documentElement.lang=DAYAN_PATH_LANGUAGE;
+document.getElementById("languageChoice").value=DAYAN_PATH_LANGUAGE;
+document.getElementById("languageChoice").addEventListener("change", ()=>{
+ const nextLang=document.getElementById("languageChoice").value;
+ localStorage.setItem("dayan_language",nextLang);
+ const nextPath=DAYAN_LANGUAGE_PATHS[nextLang]||DAYAN_LANGUAGE_PATHS["zh-CN"];
+ if(location.pathname.replace(/\\/+$/,"")+"/"!==nextPath){location.href=nextPath;return;}
+ applySiteLanguage();
+ if(state && document.getElementById("divination")?.classList.contains("active")) renderStage();
+ if(lastResult)refreshResultLanguage();
+});
 applySiteLanguage();
 document.getElementById("leftInput").addEventListener("keydown",e=>{if(e.key==="Enter")doDivide();});
 </script>
