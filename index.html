@@ -50,30 +50,25 @@
 .cookie-banner #cookieExtra p{margin:6px 0;font-size:12px}
 @media(max-width:600px){.cookie-banner{left:12px;right:12px;bottom:12px;padding:16px}.cookie-banner button:not(.cookie-dismiss){font-size:12px;padding:8px 10px}}
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QQE7MYB39X"></script>
 <script>
-/* GA4: use the Web data stream Measurement ID. Load only after analytics consent. */
+/* GA4: load the Google tag for detection, but keep analytics consent denied until the visitor opts in. */
 window.dataLayer=window.dataLayer||[];
 function gtag(){window.dataLayer.push(arguments);}
 gtag('consent','default',{
   analytics_storage:'denied',
   ad_storage:'denied',
   ad_user_data:'denied',
-  ad_personalization:'denied'
+  ad_personalization:'denied',
+  wait_for_update:500
 });
+gtag('js',new Date());
 window.enableDayanAnalytics=function(){
-  if(window.__dayanGaLoaded){
-    gtag('consent','update',{analytics_storage:'granted'});
-    return;
-  }
-  window.__dayanGaLoaded=true;
   gtag('consent','update',{analytics_storage:'granted'});
-  gtag('js',new Date());
-  gtag('config','G-QQE7MYB39X');
-  var gaScript=document.createElement('script');
-  gaScript.async=true;
-  gaScript.src='https://www.googletagmanager.com/gtag/js?id=G-QQE7MYB39X';
-  gaScript.onerror=function(){window.__dayanGaLoaded=false;};
-  document.head.appendChild(gaScript);
+  if(!window.__dayanGaConfigured){
+    gtag('config','G-QQE7MYB39X');
+    window.__dayanGaConfigured=true;
+  }
 };
 window.disableDayanAnalytics=function(){
   gtag('consent','update',{
