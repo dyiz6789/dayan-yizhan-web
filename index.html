@@ -1194,16 +1194,21 @@ siteLanguageObserver.observe(document.body,{childList:true,subtree:true,characte
 initDirectHexSelectors();
 initQuestionClassifiers();
 loadDataLibrary();
+// Language switching stays on the current page. Do not navigate to language-specific
+// URLs: a full-page navigation would discard the active view and current divination state.
 const DAYAN_LANGUAGE_PATHS={"zh-CN":"/dy/","zh-TW":"/dy/zh-tw/","en":"/dy/en/","ja":"/dy/ja/"};
 const DAYAN_CURRENT_PATH=location.pathname.replace(/\/+$/,"")+"/";
 const DAYAN_PATH_LANGUAGE=Object.keys(DAYAN_LANGUAGE_PATHS).find(k=>DAYAN_LANGUAGE_PATHS[k]===DAYAN_CURRENT_PATH)||"zh-CN";
-document.documentElement.lang=DAYAN_PATH_LANGUAGE;
-document.getElementById("languageChoice").value=DAYAN_PATH_LANGUAGE;
+const DAYAN_SAVED_LANGUAGE=localStorage.getItem("dayan_language");
+const DAYAN_INITIAL_LANGUAGE=DAYAN_SAVED_LANGUAGE||DAYAN_PATH_LANGUAGE;
+document.documentElement.lang=DAYAN_INITIAL_LANGUAGE;
+document.getElementById("languageChoice").value=DAYAN_INITIAL_LANGUAGE;
 document.getElementById("languageChoice").addEventListener("change", ()=>{
- const nextLang=document.getElementById("languageChoice").value;
+ const nextLang=document.getElementById("languageChoice").value||"zh-CN";
  localStorage.setItem("dayan_language",nextLang);
- const nextPath=DAYAN_LANGUAGE_PATHS[nextLang]||DAYAN_LANGUAGE_PATHS["zh-CN"];
- if(location.pathname.replace(/\/+$/,"")+"/"!==nextPath){location.href=nextPath;return;}
+ document.documentElement.lang=nextLang;
+ // Translate the existing DOM in place, preserving the active page, scroll position,
+ // selected hexagrams, moving lines, and the current interpretation.
  applySiteLanguage();
  if(state && document.getElementById("divination")?.classList.contains("active")) renderStage();
  if(lastResult)refreshResultLanguage();
