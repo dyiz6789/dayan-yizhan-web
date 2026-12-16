@@ -1295,10 +1295,10 @@ function renderLegal(){
  const dismiss=document.getElementById("cookieDismiss");dismiss.setAttribute("aria-label",c[8]);dismiss.title=c[8];
  document.querySelectorAll(".ad-slot").forEach((slot,i)=>{slot.innerHTML='<span class="ad-slot-title">'+(l==="en"?"ADVERTISEMENT · RESERVED SPACE":l==="ja"?"広告掲載予定エリア":l==="zh-TW"?"廣告預留版位":"广告预留位置")+'</span><span class="ad-slot-note">'+(l==="en"?"No advertising is loaded at this time.":l==="ja"?"現在、広告は読み込まれていません。":l==="zh-TW"?"目前尚未載入廣告。":"目前暂不加载广告。")+'</span>';slot.setAttribute("aria-label",l==="en"?"Reserved advertising space; no ad loaded":l==="ja"?"広告予約枠・広告未読込":l==="zh-TW"?"廣告預留版位，尚未載入":"广告预留位置，暂不加载");});
 }
-function readConsent(){try{return JSON.parse(localStorage.getItem("dayan_cookie_consent_v2")||"null")}catch(e){return null}}
+function readConsent(){try{return JSON.parse(localStorage.getItem("dayan_cookie_consent_v3")||"null")}catch(e){return null}}
 function writeConsent(choice,analytics,ads){
- const record={version:2,choice,essential:true,analytics:!!analytics,ads:!!ads,ad_storage:ads?"granted":"denied",ad_user_data:ads?"granted":"denied",ad_personalization:ads?"granted":"denied",analytics_storage:analytics?"granted":"denied",updatedAt:new Date().toISOString()};
- localStorage.setItem("dayan_cookie_consent_v2",JSON.stringify(record));
+ const record={version:3,choice,essential:true,analytics:!!analytics,ads:!!ads,ad_storage:ads?"granted":"denied",ad_user_data:ads?"granted":"denied",ad_personalization:ads?"granted":"denied",analytics_storage:analytics?"granted":"denied",updatedAt:new Date().toISOString()};
+ localStorage.setItem("dayan_cookie_consent_v3",JSON.stringify(record));
  if(analytics){window.enableDayanAnalytics();}else{window.disableDayanAnalytics();}
  banner.classList.remove("show");banner.setAttribute("aria-modal","false");
 }
