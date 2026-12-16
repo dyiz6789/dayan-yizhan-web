@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dyiz6789.github.io/dy/sitemap.xml
