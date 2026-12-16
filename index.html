@@ -928,6 +928,7 @@ function openRecord(id){
  document.getElementById("questionResult").textContent=r.question?`占问：${r.question}`:"本次未填写占问";
  document.getElementById("lineResults").innerHTML=r.lines.map((v,i)=>`<div class="line-row"><span>第 ${i+1} 爻（${["初","二","三","四","五","上"][i]}爻）</span><span>${({6:"老阴 · 阴变阳",7:"少阳 · 阳静",8:"少阴 · 阴静",9:"老阳 · 阳变阴"})[v]}</span></div>`).join("");
  renderOverallReading(r);
+ renderActionAnalysis(r);
  renderClassicLibrary(r.original[1],r.lines);
  showPage("result");
 }
